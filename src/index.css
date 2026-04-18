@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'VT323', monospace;
+  --color-magenta: #FF00FF;
+  --color-cyan: #00FFFF;
+  --color-black: #050505;
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-cyan);
+  font-family: var(--font-mono);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* CRT Scanline effect */
+.crt::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 50;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Glitch animation for text */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-black);
+}
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 var(--color-magenta);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -2px;
+  text-shadow: -2px 0 var(--color-cyan);
+  animation: glitch-anim2 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(10% 0 80% 0); }
+  20% { clip-path: inset(50% 0 10% 0); }
+  40% { clip-path: inset(30% 0 60% 0); }
+  60% { clip-path: inset(70% 0 20% 0); }
+  80% { clip-path: inset(10% 0 80% 0); }
+  100% { clip-path: inset(40% 0 10% 0); }
+}
+
+@keyframes glitch-anim2 {
+  0% { clip-path: inset(15% 0 70% 0); }
+  20% { clip-path: inset(40% 0 32% 0); }
+  40% { clip-path: inset(72% 0 14% 0); }
+  60% { clip-path: inset(2% 0 81% 0); }
+  80% { clip-path: inset(86% 0 12% 0); }
+  100% { clip-path: inset(21% 0 55% 0); }
+}
+
+.glitch-border {
+  position: relative;
+}
+.glitch-border::after {
+  content: "";
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(45deg, var(--color-cyan), var(--color-magenta));
+  z-index: -1;
+  animation: bg-shift 0.2s steps(2) infinite;
+}
+
+@keyframes bg-shift {
+  0% { filter: hue-rotate(0deg); opacity: 0.8; }
+  50% { filter: hue-rotate(90deg); opacity: 1; }
+  100% { filter: hue-rotate(0deg); opacity: 0.8; }
+}
+
+/* Subtle static background */
+.static-bg {
+  background: repeating-radial-gradient(#050505 0 0.0001%, #111 0 0.0002%) 50% 0/2500px 2500px, repeating-conic-gradient(#050505 0 0.0001%, #111 0 0.0002%) 50% 50%/2500px 2500px;
+  background-blend-mode: difference;
+  animation: shift 0.2s infinite alternate;
+}
+
+@keyframes shift {
+  100% { background-position: 50% 1px, 50% 50%; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-\\[marquee_10s_linear_infinite\\] {
+  animation: marquee 10s linear infinite;
+}
+
